@@ -73,12 +73,8 @@ import InvoicePreview from './components/InvoicePreview.vue';
 const store = useInvoiceStore();
 
 const exportPDF = async () => {
-  console.log('1. Export button clicked');
-  console.log('2. Store invoice number:', store.invoiceNumber);
-  
   try {
     await exportToPDF('invoice-preview', `invoice-${store.invoiceNumber}.pdf`);
-    console.log('3. Export function completed');
   } catch (error) {
     console.error('4. Export failed:', error);
     alert('Export failed: ' + error.message);
